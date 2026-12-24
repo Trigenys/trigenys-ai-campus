@@ -34,3 +34,9 @@ Run once again to verify the migration ledger skips the applied version. Use a d
 - SQL fixture checks ancestry and role FKs, per-project cursor, event/outbox rollback, scoped replay, append-only trigger and duplicate ledger key.
 - Server CI runs migration twice, fixture, concurrent inserts in distinct sessions, logical dump/restore to another disposable database, replay/next sequence and outbox trigger after restore. Green CI is required before claiming those tests passed.
 - Next part: scoped TypeScript persistence/authorization adapter, mission/dependency/attempt/review storage with cycle and fencing invariants, atomic idempotency handler, concurrency tests for claims/leases, outbox dispatch retry/reconciliation and least-privilege role tests. Then pilot-level restart, backup/restore RPO/RTO and independent review. #5 remains open; no API change or deployment here.
+
+Workspace-level commands such as project creation need a separately scoped idempotency key: the current project-scoped ledger cannot reserve a key for a project that does not exist yet.
+
+### Qualification lesson — restore-client version mismatch
+
+Run 51601600981 passed migration, integrity and concurrent writes but failed restore because the runner's newer pg_restore generated SET transaction_timeout, unsupported by PostgreSQL 16. Correction: run pg_dump/pg_restore from the actual service image, not the ambient runner. Print both client versions, preserve the mandatory restore step and fail on any restore error. Generalized: pin backup tooling to the target server major and exercise restore against that exact major before release.
