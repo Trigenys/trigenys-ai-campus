@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main, feat/campus-04-postgres-foundation, feat/campus-04-mission-storage]
+    branches: [main, feat/campus-04-postgres-foundation, feat/campus-04-mission-storage, feat/campus-05-mission-lifecycle]
 permissions:
   contents: read
 jobs:
@@ -38,7 +38,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: db-tools/package-lock.json
+          cache-dependency-path: |
+            db-tools/package-lock.json
+            package-lock.json
       - run: npm ci --prefix db-tools --ignore-scripts
       - name: Apply migrations twice with the migration lock enabled
         run: |
@@ -88,3 +90,11 @@ jobs:
         run: psql -X -v ON_ERROR_STOP=1 -1 -f test/integration/mission-lifecycle.sql
       - name: Concurrent cancellation versus result
         run: bash test/integration/lifecycle-race.sh
+      - name: Install locked runtime and run contract, typecheck and unit tests
+        run: |
+          npm ci --ignore-scripts
+          npm run check
+      - name: Real PostgreSQL TypeScript adapter qualification
+        env:
+          CAMPUS_PG_INTEGRATION: synthetic-fixture-only
+        run: node --test dist/test/integration/mission-commands.pg.test.js
