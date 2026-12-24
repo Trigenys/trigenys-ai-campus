@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main, feat/campus-04-postgres-foundation, feat/campus-04-mission-storage, feat/campus-05-mission-lifecycle]
+    branches: [main, feat/campus-04-postgres-foundation, feat/campus-04-mission-storage, feat/campus-05-mission-lifecycle, feat/campus-05-postgres-command-adapter]
 permissions:
   contents: read
 jobs:
@@ -98,3 +98,7 @@ jobs:
         env:
           CAMPUS_PG_INTEGRATION: synthetic-fixture-only
         run: node --test dist/test/integration/mission-commands.pg.test.js
+      - name: Human bearer HTTP and scoped PostgreSQL qualification
+        env:
+          CAMPUS_PG_INTEGRATION: synthetic-fixture-only
+        run: node --test dist/test/integration/human-mission-http.pg.test.js
