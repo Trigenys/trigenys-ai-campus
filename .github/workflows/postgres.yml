@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, feat/campus-04-postgres-foundation]
 permissions:
   contents: read
 jobs:
@@ -44,7 +44,7 @@ jobs:
         run: |
           db-tools/node_modules/.bin/dbmate --migrations-dir migrations --no-dump-schema --migration-lock migrate
           db-tools/node_modules/.bin/dbmate --migrations-dir migrations --no-dump-schema --migration-lock migrate
-          test "$(psql -XAtc 'SELECT count(*) FROM public.schema_migrations')" = 1
+          test "$(psql -XAtc 'SELECT count(*) FROM public.schema_migrations')" = 2
       - name: Relational integrity, rollback, idempotency uniqueness and replay
         run: psql -X -v ON_ERROR_STOP=1 -1 -f test/integration/foundation.sql
       - name: Concurrent event writers and backup restoration
@@ -80,3 +80,7 @@ jobs:
           docker exec "$PG_CONTAINER" createdb -U campus_test campus_restore_test
           docker exec -i "$PG_CONTAINER" pg_restore -U campus_test --exit-on-error --no-owner --no-privileges --dbname=campus_restore_test < "$RUNNER_TEMP/campus-fixture.dump"
           psql -X -v ON_ERROR_STOP=1 -1 -d campus_restore_test -f test/integration/replay-after-restore.sql
+      - name: Mission storage invariants, claim and heartbeat
+        run: psql -X -v ON_ERROR_STOP=1 -1 -f test/integration/mission-storage.sql
+      - name: Concurrent claim and dependency races
+        run: bash test/integration/mission-races.sh
