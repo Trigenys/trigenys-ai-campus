@@ -1,0 +1,8 @@
+# Use generator-integrated Redocly validation for the OpenAPI document.
+extends:
+  - minimal
+rules:
+  no-unresolved-refs: error
+  operation-operationId: error
+  operation-operationId-unique: error
+  path-parameters-defined: error

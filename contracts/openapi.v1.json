@@ -3,7 +3,7 @@
   "info": {
     "title": "Trigenys AI Campus API",
     "version": "0.1.0-draft",
-    "description": "Proposed contract only; pending owner/design approval. REST and MCP transports share domain application use cases. Project/session authorization and idempotency are server-enforced. No production endpoint implied."
+    "description": "Architecture and V1 scope owner-ratified; pre-release contract under technical qualification. REST and MCP transports share application use cases. Identity, authorization, project isolation, and idempotency are server-enforced. No production endpoint implied."
   },
   "servers": [
     {
@@ -2706,7 +2706,7 @@
                 "schema": {
                   "type": "string"
                 },
-                "example": "id: 42\\nevent: campus.event\\ndata: { ... }\\n\\n"
+                "example": "id: 42\nevent: campus.event\ndata: {\"id\":\"00000000-0000-4000-8000-000000000011\",\"projectId\":\"00000000-0000-4000-8000-000000000002\",\"seq\":\"42\",\"type\":\"mission.created\",\"entityId\":\"00000000-0000-4000-8000-000000000005\",\"occurredAt\":\"2026-01-01T12:00:00Z\",\"actorId\":\"00000000-0000-4000-8000-000000000003\",\"schemaVersion\":1,\"correlationId\":\"demo-correlation\",\"payload\":{}}\n\n"
               }
             }
           },
@@ -2886,7 +2886,7 @@
       "post": {
         "operationId": "heartbeatSession",
         "summary": "Renew presence and report verified session connectivity",
-        "description": "Scope: owning agent machine identity. Authority is derived from verified caller identity.",
+        "description": "Scope: owning agent machine identity. Authority is derived from verified caller identity. Body sessionId must equal path sessionId; mismatch returns 400. The principal must own the active session.",
         "parameters": [
           {
             "name": "projectId",

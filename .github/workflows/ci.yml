@@ -14,8 +14,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - run: npm install --ignore-scripts
+          cache: npm
+      - run: npm ci --ignore-scripts
       - run: npm run check
+      - name: Verify V1 wire compatibility against PR base
+        if: github.event_name == 'pull_request'
+        env:
+          CONTRACT_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/contract-compat.mjs
