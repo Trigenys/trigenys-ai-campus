@@ -1,6 +1,6 @@
-# Campus V1 — architecture and delivery baseline (proposed v0.1)
+# Campus V1 — architecture and delivery baseline (ratified v0.1)
 
-Status: PROPOSED, pending owner G1 baseline and G2 design qualification. Preserves the ratified 2026-12-10 V1 direction: KISS, YAGNI, Pareto, reuse-first, hybrid native Claude inter-session cooperation + common MCP for heterogeneous engines, Mission Coordinator, PostgreSQL. This document is the proposed single reference, not a claim of implementation or deployment.
+Status: OWNER-RATIFIED on 2026-12-24 (Jennifer). Architecture and V1 scope approved; qualification, capacity/effort confirmation and acceptance evidence remain outstanding. Preserves the ratified 2026-12-10 V1 direction: KISS, YAGNI, Pareto, reuse-first, hybrid native Claude inter-session cooperation + common MCP for heterogeneous engines, Mission Coordinator, PostgreSQL. This document is the single architecture reference, not a claim of implementation or deployment.
 
 ## Product and boundary
 
@@ -42,7 +42,7 @@ flowchart LR
   D --> T[Audit / observed usage / telemetry]
 ```
 
-## ADRs (proposed)
+## ADRs (ratified direction; technical qualification pending)
 
 - ADR-01 Modular monolith first: existing Node 24 TypeScript package, independent API and worker entry points deployable from one artifact, native HTTP initially; evaluate Fastify only if it reduces concrete validation/auth complexity. PostgreSQL is durable authority; no premature service split. No direct UI/database access.
 - ADR-02 Hybrid execution: external sessions own tools and local environment. MCP is an interoperable transport, not a way to manufacture programmatic access to chat subscriptions. Claude native inter-session facilities are used only where supported; if bridge cannot emit/receive programmatically, expose a documented human-mediated check-in or mark unsupported. Codex/ChatGPT clients connect only using supported MCP capability and authorized identity; never scrape chats or reuse subscription tokens. Provider API adapter is opt-in and paid calls disabled until authorized.
@@ -107,7 +107,7 @@ Quality: unit state-machine tests, integration with isolated Postgres, REST/MCP 
 
 ## Delivery map and coordination
 
-G0 prior V1 intent located; owner reconfirms assumptions. G1/G2 pending approval/qualification. G3/G4 not started.
+2026-12-24: Jennifer ratified the V1 architecture/scope and authorized merging the documentation baseline (#14). G0 intent and G1 scope approval recorded; remaining G1 work-package capacity/forecast and G2 feasibility/contract qualification are open. G3/G4 not started; no production or chargeable provider actions authorized.
 Parent #1. Packages: #2 baseline; #3 contracts; #4 identity; #5 persistence; #6 coordinator; #7 MCP; #8 routing; #9 read projections; #10 refs; #11 frontend; #12 hardening; #13 pilot. Critical path: #2 -> #3 -> #4 -> #5 -> #6 -> #7 -> #12 -> #13. #9 follows #6; #11 can start against approved #3 fixtures, integration waits #9. #8 follows #7; #10 follows #6. #12 depends on core integrations and projections. Product/pilot depends on all mandatory proof, no dates committed. Work package estimates are sizing hypotheses only; calibrate active agent effort and human approval time after POC.
 
 Delivery lead owns docs, contracts, src/, migrations, tests and review of changes to shared contracts. Frontend collaborator owns frontend/ and frontend visual asset work; no edits to shared API/data/auth contracts without a proposed contract PR; do not override other agent's branch. Both post actual branch/head + issue links on #1; any existing unpublished work must be disclosed and reconciled, not discarded. Interface fixture mode is explicitly labeled demo. UI can be designed in parallel once contract draft is seen; implementation acceptance requires frozen contract. Human owner approves scope, credentials/costs and release. No automatic merge/deploy. GitHub issue/PR/CI remain canonical for engineering evidence; board placement is only verified by successful reconciliation, not by metadata alone.
@@ -120,4 +120,4 @@ Delivery lead owns docs, contracts, src/, migrations, tests and review of change
 4. Approve release boundary and capacity/budget; no paid external calls before approval. Determine review independence and real-pilot criteria with owner.
 5. Reconcile unpushed frontend work. Public repository contents must remain sanitized.
 
-Design brief: docs/design/frontend-handoff.md. API contract draft: contracts/openapi.v1.json. These are review candidates, not stable contracts until accepted.
+Design brief: docs/design/frontend-handoff.md. API contract draft: contracts/openapi.v1.json. These are ratified design references; the API remains a pre-release draft until contract qualification and freeze.
