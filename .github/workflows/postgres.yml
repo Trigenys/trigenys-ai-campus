@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main, feat/campus-04-postgres-foundation]
+    branches: [main, feat/campus-04-postgres-foundation, feat/campus-04-mission-storage]
 permissions:
   contents: read
 jobs:
@@ -44,7 +44,7 @@ jobs:
         run: |
           db-tools/node_modules/.bin/dbmate --migrations-dir migrations --no-dump-schema --migration-lock migrate
           db-tools/node_modules/.bin/dbmate --migrations-dir migrations --no-dump-schema --migration-lock migrate
-          test "$(psql -XAtc 'SELECT count(*) FROM public.schema_migrations')" = 2
+          test "$(psql -XAtc 'SELECT count(*) FROM public.schema_migrations')" = 3
       - name: Relational integrity, rollback, idempotency uniqueness and replay
         run: psql -X -v ON_ERROR_STOP=1 -1 -f test/integration/foundation.sql
       - name: Concurrent event writers and backup restoration
@@ -84,3 +84,7 @@ jobs:
         run: psql -X -v ON_ERROR_STOP=1 -1 -f test/integration/mission-storage.sql
       - name: Concurrent claim and dependency races
         run: bash test/integration/mission-races.sh
+      - name: Mission result, review, decision, reaper and retry lifecycle
+        run: psql -X -v ON_ERROR_STOP=1 -1 -f test/integration/mission-lifecycle.sql
+      - name: Concurrent cancellation versus result
+        run: bash test/integration/lifecycle-race.sh
