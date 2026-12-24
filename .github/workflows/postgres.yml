@@ -1,0 +1,77 @@
+name: PostgreSQL foundation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: campus_test
+          POSTGRES_PASSWORD: synthetic-ci-only
+          POSTGRES_DB: campus_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U campus_test -d campus_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      DATABASE_URL: postgresql://campus_test:synthetic-ci-only@127.0.0.1:5432/campus_test?sslmode=disable
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: campus_test
+      PGPASSWORD: synthetic-ci-only
+      PGDATABASE: campus_test
+      PGSSLMODE: disable
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: db-tools/package-lock.json
+      - run: npm ci --prefix db-tools --ignore-scripts
+      - name: Apply migrations twice with the migration lock enabled
+        run: |
+          db-tools/node_modules/.bin/dbmate --migrations-dir migrations --no-dump-schema --migration-lock migrate
+          db-tools/node_modules/.bin/dbmate --migrations-dir migrations --no-dump-schema --migration-lock migrate
+          test "$(psql -XAtc 'SELECT count(*) FROM public.schema_migrations')" = 1
+      - name: Relational integrity, rollback, idempotency uniqueness and replay
+        run: psql -X -v ON_ERROR_STOP=1 -1 -f test/integration/foundation.sql
+      - name: Concurrent event writers and backup restoration
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Two independent database sessions contend for the same project cursor.
+          write_event() {
+            psql -X -v ON_ERROR_STOP=1 -v event_id="$1" -v delay="$2" <<'SQL'
+          BEGIN;
+          INSERT INTO campus.events(workspace_id,project_id,id,type,entity_id,actor_id,payload,correlation_id)
+            VALUES ('00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000101',
+              :'event_id','room.created','00000000-0000-0000-0000-000000000201',
+              '00000000-0000-0000-0000-000000000011','{}','concurrency-test');
+          SELECT pg_sleep(:'delay'::double precision);
+          COMMIT;
+          SQL
+          }
+          write_event 00000000-0000-0000-0000-000000000304 1 &
+          first=$!
+          write_event 00000000-0000-0000-0000-000000000305 0 &
+          second=$!
+          wait "$first"
+          wait "$second"
+          test "$(psql -XAtc "SELECT array_agg(seq ORDER BY seq) FROM campus.events WHERE project_id='00000000-0000-0000-0000-000000000101'")" = '{1,2,3,4}'
+          # Logical backup and restore into a second database on the isolated CI service.
+          pg_dump -Fc -f "$RUNNER_TEMP/campus-fixture.dump"
+          createdb campus_restore_test
+          pg_restore --exit-on-error --no-owner --no-privileges --dbname=campus_restore_test "$RUNNER_TEMP/campus-fixture.dump"
+          psql -X -v ON_ERROR_STOP=1 -1 -d campus_restore_test -f test/integration/replay-after-restore.sql
