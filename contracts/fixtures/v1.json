@@ -1,0 +1,846 @@
+{
+  "mode": "fixture-only",
+  "description": "Synthetic schema-shaped examples for UI and contract tests. Not one sequential simulation or operational observations. No credentials or actual project data.",
+  "schemas": {
+    "Error": {
+      "code": "CONFLICT",
+      "message": "Fixture: stale version",
+      "correlationId": "demo-correlation"
+    },
+    "Project": {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "workspaceId": "00000000-0000-4000-8000-000000000001",
+      "name": "Demo project"
+    },
+    "Room": {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "projectId": "00000000-0000-4000-8000-000000000002",
+      "name": "Demo operative room",
+      "kind": "operative"
+    },
+    "Agent": {
+      "id": "00000000-0000-4000-8000-000000000006",
+      "displayName": "Demo agent A",
+      "engine": "fixture-engine",
+      "capabilities": [
+        "api-design"
+      ],
+      "status": "available",
+      "lastSeenAt": "2026-01-01T12:00:00Z"
+    },
+    "Mission": {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "projectId": "00000000-0000-4000-8000-000000000002",
+      "roomId": "00000000-0000-4000-8000-000000000004",
+      "title": "Review API design",
+      "objective": "Review the sample contract.",
+      "state": "queued",
+      "risk": "low",
+      "requiredCapabilities": [
+        "api-design"
+      ],
+      "dependencyIds": [],
+      "version": 1,
+      "createdAt": "2026-01-01T12:00:00Z",
+      "activeAttemptId": null
+    },
+    "Attempt": {
+      "id": "00000000-0000-4000-8000-000000000008",
+      "missionId": "00000000-0000-4000-8000-000000000005",
+      "sessionId": "00000000-0000-4000-8000-000000000009",
+      "fence": "9007199254740993",
+      "leaseUntil": "2026-01-01T12:05:00Z",
+      "state": "running"
+    },
+    "Message": {
+      "id": "00000000-0000-4000-8000-000000000012",
+      "projectId": "00000000-0000-4000-8000-000000000002",
+      "roomId": "00000000-0000-4000-8000-000000000004",
+      "missionId": "00000000-0000-4000-8000-000000000005",
+      "authorId": "00000000-0000-4000-8000-000000000003",
+      "text": "Example context only.",
+      "createdAt": "2026-01-01T12:00:00Z"
+    },
+    "ArtifactRef": {
+      "id": "00000000-0000-4000-8000-000000000010",
+      "kind": "test_report",
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "locator": "fixture:report/test-001"
+    },
+    "Review": {
+      "id": "00000000-0000-4000-8000-000000000013",
+      "missionId": "00000000-0000-4000-8000-000000000005",
+      "attemptId": "00000000-0000-4000-8000-000000000008",
+      "reviewerId": "00000000-0000-4000-8000-000000000007",
+      "verdict": "recommend_accept",
+      "summary": "Fixture evidence reviewed.",
+      "createdAt": "2026-01-01T12:00:00Z"
+    },
+    "Event": {
+      "id": "00000000-0000-4000-8000-000000000011",
+      "projectId": "00000000-0000-4000-8000-000000000002",
+      "seq": "42",
+      "type": "mission.created",
+      "entityId": "00000000-0000-4000-8000-000000000005",
+      "occurredAt": "2026-01-01T12:00:00Z",
+      "actorId": "00000000-0000-4000-8000-000000000003",
+      "schemaVersion": 1,
+      "correlationId": "demo-correlation",
+      "payload": {}
+    },
+    "Snapshot": {
+      "project": {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "workspaceId": "00000000-0000-4000-8000-000000000001",
+        "name": "Demo project"
+      },
+      "rooms": [
+        {
+          "id": "00000000-0000-4000-8000-000000000004",
+          "projectId": "00000000-0000-4000-8000-000000000002",
+          "name": "Demo operative room",
+          "kind": "operative"
+        }
+      ],
+      "agents": [
+        {
+          "id": "00000000-0000-4000-8000-000000000006",
+          "displayName": "Demo agent A",
+          "engine": "fixture-engine",
+          "capabilities": [
+            "api-design"
+          ],
+          "status": "available",
+          "lastSeenAt": "2026-01-01T12:00:00Z"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000007",
+          "displayName": "Demo agent B",
+          "engine": "fixture-engine-b",
+          "capabilities": [
+            "review"
+          ],
+          "status": "unknown",
+          "lastSeenAt": null
+        }
+      ],
+      "missions": [
+        {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "projectId": "00000000-0000-4000-8000-000000000002",
+          "roomId": "00000000-0000-4000-8000-000000000004",
+          "title": "Review API design",
+          "objective": "Review the sample contract.",
+          "state": "queued",
+          "risk": "low",
+          "requiredCapabilities": [
+            "api-design"
+          ],
+          "dependencyIds": [],
+          "version": 1,
+          "createdAt": "2026-01-01T12:00:00Z",
+          "activeAttemptId": null
+        }
+      ],
+      "recentEvents": [
+        {
+          "id": "00000000-0000-4000-8000-000000000011",
+          "projectId": "00000000-0000-4000-8000-000000000002",
+          "seq": "42",
+          "type": "mission.created",
+          "entityId": "00000000-0000-4000-8000-000000000005",
+          "occurredAt": "2026-01-01T12:00:00Z",
+          "actorId": "00000000-0000-4000-8000-000000000003",
+          "schemaVersion": 1,
+          "correlationId": "demo-correlation",
+          "payload": {}
+        }
+      ],
+      "cursor": "42"
+    },
+    "CreateRoom": {
+      "name": "Demo operative room",
+      "kind": "operative"
+    },
+    "CreateMission": {
+      "roomId": "00000000-0000-4000-8000-000000000004",
+      "title": "Review API design",
+      "objective": "Review the sample contract.",
+      "risk": "low",
+      "requiredCapabilities": [
+        "api-design"
+      ],
+      "dependencyIds": [],
+      "queue": true
+    },
+    "VersionedCommand": {
+      "expectedVersion": 1
+    },
+    "Claim": {
+      "expectedVersion": 1
+    },
+    "Lease": {
+      "attemptId": "00000000-0000-4000-8000-000000000008",
+      "fence": "9007199254740993"
+    },
+    "SubmitResult": {
+      "attemptId": "00000000-0000-4000-8000-000000000008",
+      "fence": "9007199254740993",
+      "summary": "A sample result, not actual work.",
+      "artifactRefs": [
+        {
+          "id": "00000000-0000-4000-8000-000000000010",
+          "kind": "test_report",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "locator": "fixture:report/test-001"
+        }
+      ]
+    },
+    "SubmitReview": {
+      "attemptId": "00000000-0000-4000-8000-000000000008",
+      "verdict": "recommend_accept",
+      "summary": "Fixture evidence reviewed.",
+      "artifactIds": [
+        "00000000-0000-4000-8000-000000000010"
+      ]
+    },
+    "Decision": {
+      "expectedVersion": 3,
+      "decision": "accept",
+      "reason": "Fixture only."
+    },
+    "PostMessage": {
+      "roomId": "00000000-0000-4000-8000-000000000004",
+      "missionId": "00000000-0000-4000-8000-000000000005",
+      "text": "Example context only."
+    },
+    "Context": {
+      "mission": {
+        "id": "00000000-0000-4000-8000-000000000005",
+        "projectId": "00000000-0000-4000-8000-000000000002",
+        "roomId": "00000000-0000-4000-8000-000000000004",
+        "title": "Review API design",
+        "objective": "Review the sample contract.",
+        "state": "running",
+        "risk": "low",
+        "requiredCapabilities": [
+          "api-design"
+        ],
+        "dependencyIds": [],
+        "version": 2,
+        "createdAt": "2026-01-01T12:00:00Z",
+        "activeAttemptId": "00000000-0000-4000-8000-000000000008"
+      },
+      "messages": [
+        {
+          "id": "00000000-0000-4000-8000-000000000012",
+          "projectId": "00000000-0000-4000-8000-000000000002",
+          "roomId": "00000000-0000-4000-8000-000000000004",
+          "missionId": "00000000-0000-4000-8000-000000000005",
+          "authorId": "00000000-0000-4000-8000-000000000003",
+          "text": "Example context only.",
+          "createdAt": "2026-01-01T12:00:00Z"
+        }
+      ],
+      "artifactRefs": [
+        {
+          "id": "00000000-0000-4000-8000-000000000010",
+          "kind": "test_report",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "locator": "fixture:report/test-001"
+        }
+      ]
+    },
+    "CreateProject": {
+      "workspaceId": "00000000-0000-4000-8000-000000000001",
+      "name": "Demo project"
+    },
+    "RegisterAgent": {
+      "displayName": "Demo agent A",
+      "engine": "fixture-engine",
+      "capabilities": [
+        "api-design"
+      ]
+    },
+    "OpenSession": {
+      "connectorKind": "mcp",
+      "externalSessionKey": "fixture-session-A"
+    },
+    "AgentSession": {
+      "id": "00000000-0000-4000-8000-000000000009",
+      "agentId": "00000000-0000-4000-8000-000000000006",
+      "projectId": "00000000-0000-4000-8000-000000000002",
+      "connectorKind": "mcp",
+      "lastSeenAt": "2026-01-01T12:00:00Z",
+      "expiresAt": "2026-01-01T12:05:00Z",
+      "state": "active"
+    },
+    "Presence": {
+      "sessionId": "00000000-0000-4000-8000-000000000009"
+    },
+    "Usage": {
+      "projectId": "00000000-0000-4000-8000-000000000002",
+      "observed": [],
+      "unknownCount": 1,
+      "source": "unknown"
+    }
+  },
+  "operations": {
+    "listProjects": {
+      "status": "200",
+      "response": {
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "workspaceId": "00000000-0000-4000-8000-000000000001",
+            "name": "Demo project"
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    "createProject": {
+      "status": "201",
+      "response": {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "workspaceId": "00000000-0000-4000-8000-000000000001",
+        "name": "Demo project"
+      },
+      "request": {
+        "workspaceId": "00000000-0000-4000-8000-000000000001",
+        "name": "Demo project"
+      }
+    },
+    "getSnapshot": {
+      "status": "200",
+      "response": {
+        "project": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "workspaceId": "00000000-0000-4000-8000-000000000001",
+          "name": "Demo project"
+        },
+        "rooms": [
+          {
+            "id": "00000000-0000-4000-8000-000000000004",
+            "projectId": "00000000-0000-4000-8000-000000000002",
+            "name": "Demo operative room",
+            "kind": "operative"
+          }
+        ],
+        "agents": [
+          {
+            "id": "00000000-0000-4000-8000-000000000006",
+            "displayName": "Demo agent A",
+            "engine": "fixture-engine",
+            "capabilities": [
+              "api-design"
+            ],
+            "status": "available",
+            "lastSeenAt": "2026-01-01T12:00:00Z"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000007",
+            "displayName": "Demo agent B",
+            "engine": "fixture-engine-b",
+            "capabilities": [
+              "review"
+            ],
+            "status": "unknown",
+            "lastSeenAt": null
+          }
+        ],
+        "missions": [
+          {
+            "id": "00000000-0000-4000-8000-000000000005",
+            "projectId": "00000000-0000-4000-8000-000000000002",
+            "roomId": "00000000-0000-4000-8000-000000000004",
+            "title": "Review API design",
+            "objective": "Review the sample contract.",
+            "state": "queued",
+            "risk": "low",
+            "requiredCapabilities": [
+              "api-design"
+            ],
+            "dependencyIds": [],
+            "version": 1,
+            "createdAt": "2026-01-01T12:00:00Z",
+            "activeAttemptId": null
+          }
+        ],
+        "recentEvents": [
+          {
+            "id": "00000000-0000-4000-8000-000000000011",
+            "projectId": "00000000-0000-4000-8000-000000000002",
+            "seq": "42",
+            "type": "mission.created",
+            "entityId": "00000000-0000-4000-8000-000000000005",
+            "occurredAt": "2026-01-01T12:00:00Z",
+            "actorId": "00000000-0000-4000-8000-000000000003",
+            "schemaVersion": 1,
+            "correlationId": "demo-correlation",
+            "payload": {}
+          }
+        ],
+        "cursor": "42"
+      }
+    },
+    "createRoom": {
+      "status": "201",
+      "response": {
+        "id": "00000000-0000-4000-8000-000000000004",
+        "projectId": "00000000-0000-4000-8000-000000000002",
+        "name": "Demo operative room",
+        "kind": "operative"
+      },
+      "request": {
+        "name": "Demo operative room",
+        "kind": "operative"
+      }
+    },
+    "listAgents": {
+      "status": "200",
+      "response": {
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000006",
+            "displayName": "Demo agent A",
+            "engine": "fixture-engine",
+            "capabilities": [
+              "api-design"
+            ],
+            "status": "available",
+            "lastSeenAt": "2026-01-01T12:00:00Z"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000007",
+            "displayName": "Demo agent B",
+            "engine": "fixture-engine-b",
+            "capabilities": [
+              "review"
+            ],
+            "status": "unknown",
+            "lastSeenAt": null
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    "registerAgent": {
+      "status": "201",
+      "response": {
+        "id": "00000000-0000-4000-8000-000000000006",
+        "displayName": "Demo agent A",
+        "engine": "fixture-engine",
+        "capabilities": [
+          "api-design"
+        ],
+        "status": "available",
+        "lastSeenAt": "2026-01-01T12:00:00Z"
+      },
+      "request": {
+        "displayName": "Demo agent A",
+        "engine": "fixture-engine",
+        "capabilities": [
+          "api-design"
+        ]
+      }
+    },
+    "listMissions": {
+      "status": "200",
+      "response": {
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000005",
+            "projectId": "00000000-0000-4000-8000-000000000002",
+            "roomId": "00000000-0000-4000-8000-000000000004",
+            "title": "Review API design",
+            "objective": "Review the sample contract.",
+            "state": "queued",
+            "risk": "low",
+            "requiredCapabilities": [
+              "api-design"
+            ],
+            "dependencyIds": [],
+            "version": 1,
+            "createdAt": "2026-01-01T12:00:00Z",
+            "activeAttemptId": null
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    "createMission": {
+      "status": "201",
+      "response": {
+        "id": "00000000-0000-4000-8000-000000000005",
+        "projectId": "00000000-0000-4000-8000-000000000002",
+        "roomId": "00000000-0000-4000-8000-000000000004",
+        "title": "Review API design",
+        "objective": "Review the sample contract.",
+        "state": "queued",
+        "risk": "low",
+        "requiredCapabilities": [
+          "api-design"
+        ],
+        "dependencyIds": [],
+        "version": 1,
+        "createdAt": "2026-01-01T12:00:00Z",
+        "activeAttemptId": null
+      },
+      "request": {
+        "roomId": "00000000-0000-4000-8000-000000000004",
+        "title": "Review API design",
+        "objective": "Review the sample contract.",
+        "risk": "low",
+        "requiredCapabilities": [
+          "api-design"
+        ],
+        "dependencyIds": [],
+        "queue": true
+      }
+    },
+    "listAvailableMissions": {
+      "status": "200",
+      "response": {
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000005",
+            "projectId": "00000000-0000-4000-8000-000000000002",
+            "roomId": "00000000-0000-4000-8000-000000000004",
+            "title": "Review API design",
+            "objective": "Review the sample contract.",
+            "state": "queued",
+            "risk": "low",
+            "requiredCapabilities": [
+              "api-design"
+            ],
+            "dependencyIds": [],
+            "version": 1,
+            "createdAt": "2026-01-01T12:00:00Z",
+            "activeAttemptId": null
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    "getMission": {
+      "status": "200",
+      "response": {
+        "id": "00000000-0000-4000-8000-000000000005",
+        "projectId": "00000000-0000-4000-8000-000000000002",
+        "roomId": "00000000-0000-4000-8000-000000000004",
+        "title": "Review API design",
+        "objective": "Review the sample contract.",
+        "state": "queued",
+        "risk": "low",
+        "requiredCapabilities": [
+          "api-design"
+        ],
+        "dependencyIds": [],
+        "version": 1,
+        "createdAt": "2026-01-01T12:00:00Z",
+        "activeAttemptId": null
+      }
+    },
+    "getContext": {
+      "status": "200",
+      "response": {
+        "mission": {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "projectId": "00000000-0000-4000-8000-000000000002",
+          "roomId": "00000000-0000-4000-8000-000000000004",
+          "title": "Review API design",
+          "objective": "Review the sample contract.",
+          "state": "running",
+          "risk": "low",
+          "requiredCapabilities": [
+            "api-design"
+          ],
+          "dependencyIds": [],
+          "version": 2,
+          "createdAt": "2026-01-01T12:00:00Z",
+          "activeAttemptId": "00000000-0000-4000-8000-000000000008"
+        },
+        "messages": [
+          {
+            "id": "00000000-0000-4000-8000-000000000012",
+            "projectId": "00000000-0000-4000-8000-000000000002",
+            "roomId": "00000000-0000-4000-8000-000000000004",
+            "missionId": "00000000-0000-4000-8000-000000000005",
+            "authorId": "00000000-0000-4000-8000-000000000003",
+            "text": "Example context only.",
+            "createdAt": "2026-01-01T12:00:00Z"
+          }
+        ],
+        "artifactRefs": [
+          {
+            "id": "00000000-0000-4000-8000-000000000010",
+            "kind": "test_report",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "fixture:report/test-001"
+          }
+        ]
+      }
+    },
+    "queueMission": {
+      "status": "200",
+      "response": {
+        "id": "00000000-0000-4000-8000-000000000005",
+        "projectId": "00000000-0000-4000-8000-000000000002",
+        "roomId": "00000000-0000-4000-8000-000000000004",
+        "title": "Review API design",
+        "objective": "Review the sample contract.",
+        "state": "queued",
+        "risk": "low",
+        "requiredCapabilities": [
+          "api-design"
+        ],
+        "dependencyIds": [],
+        "version": 1,
+        "createdAt": "2026-01-01T12:00:00Z",
+        "activeAttemptId": null
+      },
+      "request": {
+        "expectedVersion": 1
+      }
+    },
+    "claimMission": {
+      "status": "200",
+      "response": {
+        "id": "00000000-0000-4000-8000-000000000008",
+        "missionId": "00000000-0000-4000-8000-000000000005",
+        "sessionId": "00000000-0000-4000-8000-000000000009",
+        "fence": "9007199254740993",
+        "leaseUntil": "2026-01-01T12:05:00Z",
+        "state": "running"
+      },
+      "request": {
+        "expectedVersion": 1
+      }
+    },
+    "heartbeat": {
+      "status": "200",
+      "response": {
+        "id": "00000000-0000-4000-8000-000000000008",
+        "missionId": "00000000-0000-4000-8000-000000000005",
+        "sessionId": "00000000-0000-4000-8000-000000000009",
+        "fence": "9007199254740993",
+        "leaseUntil": "2026-01-01T12:05:00Z",
+        "state": "running"
+      },
+      "request": {
+        "attemptId": "00000000-0000-4000-8000-000000000008",
+        "fence": "9007199254740993"
+      }
+    },
+    "submitResult": {
+      "status": "200",
+      "response": {
+        "id": "00000000-0000-4000-8000-000000000005",
+        "projectId": "00000000-0000-4000-8000-000000000002",
+        "roomId": "00000000-0000-4000-8000-000000000004",
+        "title": "Review API design",
+        "objective": "Review the sample contract.",
+        "state": "review_required",
+        "risk": "low",
+        "requiredCapabilities": [
+          "api-design"
+        ],
+        "dependencyIds": [],
+        "version": 3,
+        "createdAt": "2026-01-01T12:00:00Z",
+        "activeAttemptId": null
+      },
+      "request": {
+        "attemptId": "00000000-0000-4000-8000-000000000008",
+        "fence": "9007199254740993",
+        "summary": "A sample result, not actual work.",
+        "artifactRefs": [
+          {
+            "id": "00000000-0000-4000-8000-000000000010",
+            "kind": "test_report",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "fixture:report/test-001"
+          }
+        ]
+      }
+    },
+    "submitReview": {
+      "status": "201",
+      "response": {
+        "id": "00000000-0000-4000-8000-000000000013",
+        "missionId": "00000000-0000-4000-8000-000000000005",
+        "attemptId": "00000000-0000-4000-8000-000000000008",
+        "reviewerId": "00000000-0000-4000-8000-000000000007",
+        "verdict": "recommend_accept",
+        "summary": "Fixture evidence reviewed.",
+        "createdAt": "2026-01-01T12:00:00Z"
+      },
+      "request": {
+        "attemptId": "00000000-0000-4000-8000-000000000008",
+        "verdict": "recommend_accept",
+        "summary": "Fixture evidence reviewed.",
+        "artifactIds": [
+          "00000000-0000-4000-8000-000000000010"
+        ]
+      }
+    },
+    "listReviews": {
+      "status": "200",
+      "response": {
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000013",
+            "missionId": "00000000-0000-4000-8000-000000000005",
+            "attemptId": "00000000-0000-4000-8000-000000000008",
+            "reviewerId": "00000000-0000-4000-8000-000000000007",
+            "verdict": "recommend_accept",
+            "summary": "Fixture evidence reviewed.",
+            "createdAt": "2026-01-01T12:00:00Z"
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    "decideMission": {
+      "status": "200",
+      "response": {
+        "id": "00000000-0000-4000-8000-000000000005",
+        "projectId": "00000000-0000-4000-8000-000000000002",
+        "roomId": "00000000-0000-4000-8000-000000000004",
+        "title": "Review API design",
+        "objective": "Review the sample contract.",
+        "state": "accepted",
+        "risk": "low",
+        "requiredCapabilities": [
+          "api-design"
+        ],
+        "dependencyIds": [],
+        "version": 4,
+        "createdAt": "2026-01-01T12:00:00Z",
+        "activeAttemptId": null
+      },
+      "request": {
+        "expectedVersion": 3,
+        "decision": "accept",
+        "reason": "Fixture only."
+      }
+    },
+    "cancelMission": {
+      "status": "200",
+      "response": {
+        "id": "00000000-0000-4000-8000-000000000005",
+        "projectId": "00000000-0000-4000-8000-000000000002",
+        "roomId": "00000000-0000-4000-8000-000000000004",
+        "title": "Review API design",
+        "objective": "Review the sample contract.",
+        "state": "canceled",
+        "risk": "low",
+        "requiredCapabilities": [
+          "api-design"
+        ],
+        "dependencyIds": [],
+        "version": 2,
+        "createdAt": "2026-01-01T12:00:00Z",
+        "activeAttemptId": null
+      },
+      "request": {
+        "expectedVersion": 1
+      }
+    },
+    "postMessage": {
+      "status": "201",
+      "response": {
+        "id": "00000000-0000-4000-8000-000000000012",
+        "projectId": "00000000-0000-4000-8000-000000000002",
+        "roomId": "00000000-0000-4000-8000-000000000004",
+        "missionId": "00000000-0000-4000-8000-000000000005",
+        "authorId": "00000000-0000-4000-8000-000000000003",
+        "text": "Example context only.",
+        "createdAt": "2026-01-01T12:00:00Z"
+      },
+      "request": {
+        "roomId": "00000000-0000-4000-8000-000000000004",
+        "missionId": "00000000-0000-4000-8000-000000000005",
+        "text": "Example context only."
+      }
+    },
+    "listMessages": {
+      "status": "200",
+      "response": {
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000012",
+            "projectId": "00000000-0000-4000-8000-000000000002",
+            "roomId": "00000000-0000-4000-8000-000000000004",
+            "missionId": "00000000-0000-4000-8000-000000000005",
+            "authorId": "00000000-0000-4000-8000-000000000003",
+            "text": "Example context only.",
+            "createdAt": "2026-01-01T12:00:00Z"
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    "streamEvents": {
+      "status": "200",
+      "response": "id: 42\nevent: campus.event\ndata: {\"id\":\"00000000-0000-4000-8000-000000000011\",\"projectId\":\"00000000-0000-4000-8000-000000000002\",\"seq\":\"42\",\"type\":\"mission.created\",\"entityId\":\"00000000-0000-4000-8000-000000000005\",\"occurredAt\":\"2026-01-01T12:00:00Z\",\"actorId\":\"00000000-0000-4000-8000-000000000003\",\"schemaVersion\":1,\"correlationId\":\"demo-correlation\",\"payload\":{}}\n\n"
+    },
+    "openSession": {
+      "status": "201",
+      "response": {
+        "id": "00000000-0000-4000-8000-000000000009",
+        "agentId": "00000000-0000-4000-8000-000000000006",
+        "projectId": "00000000-0000-4000-8000-000000000002",
+        "connectorKind": "mcp",
+        "lastSeenAt": "2026-01-01T12:00:00Z",
+        "expiresAt": "2026-01-01T12:05:00Z",
+        "state": "active"
+      },
+      "request": {
+        "connectorKind": "mcp",
+        "externalSessionKey": "fixture-session-A"
+      }
+    },
+    "heartbeatSession": {
+      "status": "200",
+      "response": {
+        "id": "00000000-0000-4000-8000-000000000009",
+        "agentId": "00000000-0000-4000-8000-000000000006",
+        "projectId": "00000000-0000-4000-8000-000000000002",
+        "connectorKind": "mcp",
+        "lastSeenAt": "2026-01-01T12:00:00Z",
+        "expiresAt": "2026-01-01T12:05:00Z",
+        "state": "active"
+      },
+      "request": {
+        "sessionId": "00000000-0000-4000-8000-000000000009"
+      }
+    },
+    "listAttempts": {
+      "status": "200",
+      "response": {
+        "items": [
+          {
+            "id": "00000000-0000-4000-8000-000000000008",
+            "missionId": "00000000-0000-4000-8000-000000000005",
+            "sessionId": "00000000-0000-4000-8000-000000000009",
+            "fence": "9007199254740993",
+            "leaseUntil": "2026-01-01T12:05:00Z",
+            "state": "running"
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    "getUsage": {
+      "status": "200",
+      "response": {
+        "projectId": "00000000-0000-4000-8000-000000000002",
+        "observed": [],
+        "unknownCount": 1,
+        "source": "unknown"
+      }
+    }
+  }
+}
