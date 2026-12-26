@@ -89,6 +89,46 @@ Every tenant-scoped entity carries workspace_id; every project-scoped entity als
 
 draft -> queued -> running -> review_required -> accepted; review_required -> rework_requested -> queued; running -> failed or blocked; failed/blocked -> queued by authorized retry/reconciliation; draft/queued/running/blocked/review_required/rework_requested/failed -> canceled by authorized actor; accepted/canceled terminal. Only active attempt holder with current fence and unexpired lease can heartbeat or submit. Claim uses atomic conditional update and verifies dependencies, scope and enabled session; one claimant wins. Submission transitions to review_required and records result/event atomically. Agent B must be separate from result author; review may recommend changes but human decides accept/rework. Cancellation invalidates fence; late external outcomes recorded as uncertain evidence, never silently accepted or replayed. Retries create new attempt IDs without deleting evidence. Optimistic expectedVersion on operator mutations; token principal derived from verified identity. No destructive external actions in V1.
 
+## Amendment v0.2 — operating rules and autonomy (proposed)
+
+Status: PROPOSED. It takes effect only when the owner merges it. It completes the ratified v0.1 baseline; it does not claim implementation. RAIDER assessment, evidence, sources and limits: [operating rules qualification](engineering/campus-v1-operating-rules.md).
+
+Values below are defaults held in a versioned workspace policy, never constants in code. A workspace without a policy keeps its current behaviour, so existing projects can adopt the rules progressively.
+
+| Rule | Requirement | Work package |
+|---|---|---|
+| R01 Mandatory review | No acceptance without a favorable independent review of the current attempt, and none while a review of that attempt requests changes. | #6 |
+| R02 Rework without a person | A review that requests changes returns the mission to the team, within R06. No human decision is consumed. | #6 |
+| R03 One decision per request | A request may be split into internal missions. An internal mission completes on a favorable independent review; only the final result needs a human decision. A mission is final by default. It is internal only if declared so by the person who authorized the request and if a final mission depends on it. High-risk work is never internal. | #6 |
+| R04 Frozen version | Every submitted artifact carries a digest of the reviewed content, so a later change is detected. Enforced when a result is submitted; the V1 wire schema does not change. | #6, #10 |
+| R05 Safe recovery | When a lease expires, a mission declared replayable is queued again under a new fence. Any other mission stops for reconciliation, because an external effect may already have happened. Not replayable is the default. | #6 |
+| R06 Bounded attempts | After 3 counted attempts (default) the mission stops with a reason. Re-queuing does not bypass the stop: an extra attempt is granted explicitly. An outage of the platform is not counted against the agent. | #6 |
+| R07 One mission per session | A session holds one running mission (default). | #6 |
+| R08 Bounded capacity | Running missions are capped by workspace. Excess work waits in the queue and refusals are measured. | #6, #12 |
+| R09 Shared resources | A mission declares the resources it will change. A second mission on the same resource waits until the first one is released. | #6, #8 |
+| R10 Missing capability | If no enabled agent is qualified, the mission stops immediately and names the missing capability. | #8 |
+| R11 Qualification | An agent claims work only for capabilities with recorded, unexpired evidence. Agents already in service enter through a dated transition status, not a reset. | #8 |
+| R12 Blocked is a valid outcome | An agent can report that it is blocked, with the reason and what it tried. This needs a new, additive API operation and MCP tool. | #6, #7 |
+| R13 Decisions survive a restore | Human decisions are copied outside the database through the existing outbox and the shared storage service, and replayed once after a restore. The event cursor carries a restore epoch, so a client with an older cursor reloads a snapshot. | #5, #9, #10 |
+
+### Autonomy: solve at the lowest competent level
+
+A project must progress without a person being present. A blocked agent follows this order and records the answer obtained at each step:
+
+1. **Manager.** Ask the person or agent it reports to, then the next level of the organization chart (service owner, director, Chief of Staff). The reporting line is data, not code.
+2. **Research.** For business or competitiveness questions, look for evidence before asking anyone to choose: web, GitHub, research publications, competitors, innovations elsewhere, and a bounded experiment when sources disagree. State the decision, the budget and the stop criterion first; cite dated sources; separate facts from inference. Research spends nothing and publishes nothing without approval.
+3. **Human direction.** Only when the first two steps leave the work completely blocked. The request holds the question, what was tried, the options and a recommendation.
+
+About 10 % is the target share of blockages that reach a person. It is an indicator reviewed over time, never a quota: an escalation that is needed is never refused or hidden to meet it. Matters reserved to a person go to them directly and are counted separately: budget and spending, scope, production, sensitive access, safety, high-risk work and final acceptance.
+
+R06 and R12 enter this ladder at step 1, not at step 3. Waiting for an answer blocks only the mission concerned; independent work continues. Silence is never an approval.
+
+### Intentional changes to the v0.1 baseline
+
+- R02 and R03 narrow "human decides accept/rework" and "decisions: only human authorized to accept". The final result is still accepted only by a person. Rework and internal completion are recorded as system transitions, never as human decisions.
+- R05 narrows "failed/blocked -> queued by authorized retry/reconciliation": the policy authorizes the retry of replayable missions only. Ambiguous side effects keep human reconciliation.
+- Where this section and an older paragraph differ, this section prevails once merged.
+
 ## Transport and execution flow
 
 1. Human creates room/mission through REST; queued only when prerequisites and required approvals satisfied. 
