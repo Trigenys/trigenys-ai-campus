@@ -1,0 +1,750 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "owner_ratified",
+  "ratifiedOn": "2026-12-24",
+  "humanAuthority": {
+    "id": "OWNER",
+    "title": "Direction générale humaine",
+    "countedInAgentPositions": false
+  },
+  "chiefOfStaff": {
+    "id": "COS",
+    "title": "Chief of Staff",
+    "reportsTo": "OWNER",
+    "permanentLogicalPosition": true,
+    "attachedFunctions": [
+      "Veille d'opportunités : repérer, trier et présenter les opportunités utiles à l'autorité humaine, qui décide des suites."
+    ]
+  },
+  "counts": {
+    "directions": 7,
+    "subdirections": 11,
+    "departments": 15,
+    "lineServices": 29,
+    "sharedCapabilities": 6,
+    "permanentLogicalAgentPositions": 37,
+    "operationalAgentTypeExamples": 87
+  },
+  "rules": {
+    "humanFinalAuthority": true,
+    "subdirectionAndDepartmentHeads": "dual-hat from directors or service owners; no additional permanent seats",
+    "engineIndependentRoles": true,
+    "defaultNoPaidExecution": true,
+    "sharedCapabilitiesNotHierarchy": true,
+    "independentReview": true
+  },
+  "activation": {
+    "mode": "progressive",
+    "firstWave": [
+      {
+        "role": "Chief of Staff",
+        "unit": "COS"
+      },
+      {
+        "role": "Chef de projet",
+        "unit": "SRV-20"
+      },
+      {
+        "role": "Développeur",
+        "unit": "DEP-07"
+      },
+      {
+        "role": "Contrôleur qualité",
+        "unit": "SRV-26"
+      }
+    ]
+  },
+  "directions": [
+    {
+      "id": "DIR-ADM",
+      "name": "Administration & Gouvernance",
+      "role": "Directeur administratif / COO support",
+      "reportsTo": "COS",
+      "permanentLogicalPosition": true,
+      "subdirections": [
+        {
+          "id": "D01",
+          "name": "Direction générale & Gouvernance (pôle support)",
+          "leadMode": "delegated_existing_position",
+          "departments": [
+            {
+              "id": "DEP-01",
+              "name": "Gouvernance & documentation",
+              "leadMode": "delegated_existing_position",
+              "services": [
+                {
+                  "id": "SRV-01",
+                  "name": "Gouvernance et décisions",
+                  "ownerRole": "Responsable gouvernance",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent secrétaire de direction",
+                    "Agent gestion des décisions",
+                    "Agent analyste organisationnel"
+                  ],
+                  "agentTypeCount": 3
+                },
+                {
+                  "id": "SRV-02",
+                  "name": "Documentation et référentiels",
+                  "ownerRole": "Responsable documentation",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent technical writer",
+                    "Agent archiviste",
+                    "Agent gestionnaire de référentiels"
+                  ],
+                  "agentTypeCount": 3
+                }
+              ]
+            },
+            {
+              "id": "DEP-02",
+              "name": "Administration & finances",
+              "leadMode": "delegated_existing_position",
+              "services": [
+                {
+                  "id": "SRV-03",
+                  "name": "Finances, achats et budget",
+                  "ownerRole": "Responsable finances",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent contrôleur de gestion",
+                    "Agent analyste budget",
+                    "Agent achats"
+                  ],
+                  "agentTypeCount": 3
+                },
+                {
+                  "id": "SRV-04",
+                  "name": "Administration et contrats",
+                  "ownerRole": "Responsable administration",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent gestionnaire administratif",
+                    "Agent analyste contractuel",
+                    "Agent gestionnaire des ressources"
+                  ],
+                  "agentTypeCount": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIR-RD",
+      "name": "Recherche & Développement",
+      "role": "Directeur R&D",
+      "reportsTo": "COS",
+      "permanentLogicalPosition": true,
+      "subdirections": [
+        {
+          "id": "D02",
+          "name": "Stratégie & Innovation",
+          "leadMode": "delegated_existing_position",
+          "departments": [
+            {
+              "id": "DEP-03",
+              "name": "Stratégie et prospective",
+              "leadMode": "delegated_existing_position",
+              "services": [
+                {
+                  "id": "SRV-05",
+                  "name": "Stratégie et veille",
+                  "ownerRole": "Responsable stratégie",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent veille stratégique",
+                    "Agent analyste concurrentiel",
+                    "Agent prospective"
+                  ],
+                  "agentTypeCount": 3
+                }
+              ]
+            },
+            {
+              "id": "DEP-04",
+              "name": "Recherche et expérimentation",
+              "leadMode": "delegated_existing_position",
+              "services": [
+                {
+                  "id": "SRV-06",
+                  "name": "Recherche appliquée et prototypes",
+                  "ownerRole": "Responsable recherche",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent chercheur logiciel",
+                    "Agent ingénieur prototypage",
+                    "Agent évaluateur expérimental"
+                  ],
+                  "agentTypeCount": 3
+                },
+                {
+                  "id": "SRV-07",
+                  "name": "Benchmark et qualification des modèles IA",
+                  "ownerRole": "Responsable évaluation IA",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent évaluateur LLM",
+                    "Agent ingénieur benchmarks",
+                    "Agent analyste coût-performance"
+                  ],
+                  "agentTypeCount": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D06",
+          "name": "Formation & Academy",
+          "leadMode": "delegated_existing_position",
+          "departments": [
+            {
+              "id": "DEP-05",
+              "name": "Formation et compétences",
+              "leadMode": "delegated_existing_position",
+              "services": [
+                {
+                  "id": "SRV-08",
+                  "name": "Formation et parcours",
+                  "ownerRole": "Responsable Academy",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent formateur",
+                    "Agent concepteur pédagogique",
+                    "Agent coach technique"
+                  ],
+                  "agentTypeCount": 3
+                },
+                {
+                  "id": "SRV-09",
+                  "name": "Référentiel compétences et évaluation",
+                  "ownerRole": "Responsable compétences",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent évaluateur de compétences",
+                    "Agent mainteneur des playbooks",
+                    "Agent curator de skills"
+                  ],
+                  "agentTypeCount": 3,
+                  "attachedFunctions": [
+                    "Recrutement et mobilisation des agents : définir le profil requis, évaluer les candidats et proposer une affectation par mission."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIR-PROD",
+      "name": "Product & Engineering",
+      "role": "Directeur produit et ingénierie",
+      "reportsTo": "COS",
+      "permanentLogicalPosition": true,
+      "subdirections": [
+        {
+          "id": "D03",
+          "name": "Product & Engineering",
+          "leadMode": "delegated_existing_position",
+          "departments": [
+            {
+              "id": "DEP-06",
+              "name": "Produit et expérience",
+              "leadMode": "delegated_existing_position",
+              "services": [
+                {
+                  "id": "SRV-10",
+                  "name": "Product management et discovery",
+                  "ownerRole": "Responsable produit",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent product manager",
+                    "Agent business analyst",
+                    "Agent product researcher"
+                  ],
+                  "agentTypeCount": 3
+                },
+                {
+                  "id": "SRV-11",
+                  "name": "UX/UI et design system",
+                  "ownerRole": "Responsable design",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent UX researcher",
+                    "Agent UI designer",
+                    "Agent designer d'interaction"
+                  ],
+                  "agentTypeCount": 3
+                }
+              ]
+            },
+            {
+              "id": "DEP-07",
+              "name": "Ingénierie logicielle",
+              "leadMode": "delegated_existing_position",
+              "services": [
+                {
+                  "id": "SRV-12",
+                  "name": "Architecture applicative",
+                  "ownerRole": "Responsable architecture",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent software architect",
+                    "Agent analyste intégration",
+                    "Agent architecte API"
+                  ],
+                  "agentTypeCount": 3
+                },
+                {
+                  "id": "SRV-13",
+                  "name": "Backend et intégrations applicatives",
+                  "ownerRole": "Responsable backend",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent backend engineer",
+                    "Agent API engineer",
+                    "Agent ingénieur intégration"
+                  ],
+                  "agentTypeCount": 3
+                },
+                {
+                  "id": "SRV-14",
+                  "name": "Frontend, mobile et clients",
+                  "ownerRole": "Responsable frontend",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent frontend engineer",
+                    "Agent mobile engineer",
+                    "Agent accessibility engineer"
+                  ],
+                  "agentTypeCount": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIR-TECH",
+      "name": "Technology & Platform",
+      "role": "Directeur technique / CTO",
+      "reportsTo": "COS",
+      "permanentLogicalPosition": true,
+      "subdirections": [
+        {
+          "id": "D04",
+          "name": "Infrastructure & Plateforme",
+          "leadMode": "delegated_existing_position",
+          "departments": [
+            {
+              "id": "DEP-08",
+              "name": "Infrastructure et exploitation technique",
+              "leadMode": "delegated_existing_position",
+              "services": [
+                {
+                  "id": "SRV-15",
+                  "name": "Cloud, réseau et SRE",
+                  "ownerRole": "Responsable infrastructure",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent cloud engineer",
+                    "Agent network engineer",
+                    "Agent SRE"
+                  ],
+                  "agentTypeCount": 3
+                },
+                {
+                  "id": "SRV-16",
+                  "name": "DevOps, CI/CD et outillage",
+                  "ownerRole": "Responsable plateforme",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent DevOps engineer",
+                    "Agent release engineer",
+                    "Agent platform engineer"
+                  ],
+                  "agentTypeCount": 3
+                },
+                {
+                  "id": "SRV-17",
+                  "name": "Bases et stockage technique",
+                  "ownerRole": "Responsable data infrastructure",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent DBA",
+                    "Agent database reliability engineer",
+                    "Agent ingénieur sauvegarde"
+                  ],
+                  "agentTypeCount": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D05",
+          "name": "Data & Connaissance",
+          "leadMode": "delegated_existing_position",
+          "departments": [
+            {
+              "id": "DEP-09",
+              "name": "Données et connaissance",
+              "leadMode": "delegated_existing_position",
+              "services": [
+                {
+                  "id": "SRV-18",
+                  "name": "Data Engineering et Analytics",
+                  "ownerRole": "Responsable données",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent data engineer",
+                    "Agent analytics engineer",
+                    "Agent data analyst"
+                  ],
+                  "agentTypeCount": 3
+                },
+                {
+                  "id": "SRV-19",
+                  "name": "Knowledge Hub et recherche documentaire",
+                  "ownerRole": "Responsable connaissance",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent knowledge engineer",
+                    "Agent documentaliste",
+                    "Agent retrieval evaluator"
+                  ],
+                  "agentTypeCount": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIR-OPS",
+      "name": "Operations & Collaboration",
+      "role": "Directeur opérations",
+      "reportsTo": "COS",
+      "permanentLogicalPosition": true,
+      "subdirections": [
+        {
+          "id": "D07",
+          "name": "Opérations & Services",
+          "leadMode": "delegated_existing_position",
+          "departments": [
+            {
+              "id": "DEP-10",
+              "name": "Pilotage et prestation",
+              "leadMode": "delegated_existing_position",
+              "services": [
+                {
+                  "id": "SRV-20",
+                  "name": "Delivery, portefeuille et planning",
+                  "ownerRole": "Responsable delivery",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent project manager",
+                    "Agent scrum/flow facilitator",
+                    "Agent analyste portefeuille"
+                  ],
+                  "agentTypeCount": 3
+                },
+                {
+                  "id": "SRV-21",
+                  "name": "Support et gestion des incidents",
+                  "ownerRole": "Responsable support",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent support L1",
+                    "Agent incident coordinator",
+                    "Agent support technique L2"
+                  ],
+                  "agentTypeCount": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D11",
+          "name": "Expérience & Collaboration",
+          "leadMode": "delegated_existing_position",
+          "departments": [
+            {
+              "id": "DEP-11",
+              "name": "Collaboration et expérience Campus",
+              "leadMode": "delegated_existing_position",
+              "services": [
+                {
+                  "id": "SRV-22",
+                  "name": "Operative Rooms et coordination inter-agents",
+                  "ownerRole": "Responsable collaboration",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent room coordinator",
+                    "Agent mission facilitator",
+                    "Agent handoff coordinator"
+                  ],
+                  "agentTypeCount": 3
+                },
+                {
+                  "id": "SRV-23",
+                  "name": "Expérience Campus et communication interne",
+                  "ownerRole": "Responsable expérience",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent community facilitator",
+                    "Agent designer expérience Campus",
+                    "Agent rédacteur communication interne"
+                  ],
+                  "agentTypeCount": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIR-ASSUR",
+      "name": "Assurance, Security & Compliance",
+      "role": "Directeur assurance",
+      "reportsTo": "COS",
+      "permanentLogicalPosition": true,
+      "subdirections": [
+        {
+          "id": "D08",
+          "name": "Sûreté & Conformité",
+          "leadMode": "delegated_existing_position",
+          "departments": [
+            {
+              "id": "DEP-12",
+              "name": "Sécurité et risques",
+              "leadMode": "delegated_existing_position",
+              "services": [
+                {
+                  "id": "SRV-24",
+                  "name": "Cybersécurité et SecOps",
+                  "ownerRole": "Responsable sécurité",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent SOC analyst",
+                    "Agent AppSec engineer",
+                    "Agent threat modeler"
+                  ],
+                  "agentTypeCount": 3
+                },
+                {
+                  "id": "SRV-25",
+                  "name": "Risques, conformité et audit",
+                  "ownerRole": "Responsable assurance conformité",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent risk analyst",
+                    "Agent compliance analyst",
+                    "Agent auditor"
+                  ],
+                  "agentTypeCount": 3
+                }
+              ]
+            },
+            {
+              "id": "DEP-13",
+              "name": "Qualité indépendante",
+              "leadMode": "delegated_existing_position",
+              "services": [
+                {
+                  "id": "SRV-26",
+                  "name": "QA, validation et revue indépendante",
+                  "ownerRole": "Responsable qualité",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent QA engineer",
+                    "Agent test automation engineer",
+                    "Agent independent reviewer"
+                  ],
+                  "agentTypeCount": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIR-BIZ",
+      "name": "Business & Growth",
+      "role": "Directeur commercial",
+      "reportsTo": "COS",
+      "permanentLogicalPosition": true,
+      "subdirections": [
+        {
+          "id": "D09",
+          "name": "Partenariats & Écosystème",
+          "leadMode": "delegated_existing_position",
+          "departments": [
+            {
+              "id": "DEP-14",
+              "name": "Partenariats et écosystème",
+              "leadMode": "delegated_existing_position",
+              "services": [
+                {
+                  "id": "SRV-27",
+                  "name": "Partenariats, alliances et écosystème",
+                  "ownerRole": "Responsable partenariats",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent partnership analyst",
+                    "Agent veille ecosystem",
+                    "Agent partner enablement"
+                  ],
+                  "agentTypeCount": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D10",
+          "name": "Commercial & Croissance",
+          "leadMode": "delegated_existing_position",
+          "departments": [
+            {
+              "id": "DEP-15",
+              "name": "Ventes et acquisition",
+              "leadMode": "delegated_existing_position",
+              "services": [
+                {
+                  "id": "SRV-28",
+                  "name": "Ventes, prospection et relation client",
+                  "ownerRole": "Responsable commercial",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent sales development",
+                    "Agent account research",
+                    "Agent customer success"
+                  ],
+                  "agentTypeCount": 3
+                },
+                {
+                  "id": "SRV-29",
+                  "name": "Marketing, contenu et croissance",
+                  "ownerRole": "Responsable croissance",
+                  "permanentLogicalPosition": true,
+                  "agentTypes": [
+                    "Agent growth marketer",
+                    "Agent content strategist",
+                    "Agent SEO analyst"
+                  ],
+                  "agentTypeCount": 3,
+                  "attachedFunctions": [
+                    "Médias et création : production éditoriale, audiovisuelle et créative (publications, vidéos, jeux)."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sharedCapabilities": [
+    {
+      "id": "S01",
+      "name": "Runtime & Orchestration",
+      "technicalSteward": "SRV-16",
+      "contributingServices": [
+        "SRV-20",
+        "SRV-22"
+      ],
+      "components": [
+        "Mission scheduler",
+        "Worker runtime",
+        "Lease manager"
+      ],
+      "extraPermanentPosition": false
+    },
+    {
+      "id": "S02",
+      "name": "Agents & IA Multi-moteurs",
+      "technicalSteward": "SRV-16",
+      "contributingServices": [
+        "SRV-07",
+        "SRV-22"
+      ],
+      "components": [
+        "MCP connector adapter",
+        "Capability registry",
+        "Model router"
+      ],
+      "extraPermanentPosition": false
+    },
+    {
+      "id": "S03",
+      "name": "Storage & Actifs",
+      "technicalSteward": "SRV-17",
+      "contributingServices": [
+        "SRV-19",
+        "SRV-02"
+      ],
+      "components": [
+        "Artifact reference resolver",
+        "Backup coordinator",
+        "Storage adapter"
+      ],
+      "extraPermanentPosition": false
+    },
+    {
+      "id": "S04",
+      "name": "Intégrations & Connecteurs",
+      "technicalSteward": "SRV-13",
+      "contributingServices": [
+        "SRV-16",
+        "SRV-27"
+      ],
+      "components": [
+        "Connector adapter",
+        "Webhook ingestion",
+        "Registry client"
+      ],
+      "extraPermanentPosition": false
+    },
+    {
+      "id": "S05",
+      "name": "Identité & Autorisations",
+      "technicalSteward": "SRV-24",
+      "contributingServices": [
+        "SRV-25",
+        "SRV-16"
+      ],
+      "components": [
+        "Identity adapter",
+        "Policy evaluator",
+        "Approval guard"
+      ],
+      "extraPermanentPosition": false
+    },
+    {
+      "id": "S06",
+      "name": "Observabilité & FinOps",
+      "technicalSteward": "SRV-15",
+      "contributingServices": [
+        "SRV-03",
+        "SRV-24"
+      ],
+      "components": [
+        "Telemetry collector",
+        "Usage meter",
+        "Budget guard"
+      ],
+      "extraPermanentPosition": false
+    }
+  ]
+}
