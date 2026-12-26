@@ -1,6 +1,6 @@
-# Organigramme cible Trigenys AI Campus — ORG v1 (proposition de réconciliation)
+# Organigramme cible Trigenys AI Campus — ORG v1 (ratifié)
 
-**Statut : proposition à ratifier.** L'orientation V1 (7 directions, 29 services et 37 postes permanents théoriques) et l'architecture technique ont été ratifiées précédemment. Les intitulés détaillés historiques des 29 services n'ont pas pu être retrouvés exhaustivement. La présente nomenclature est donc une proposition explicite, et non une restitution certaine de l'ancienne nomenclature. Le plan visuel comporte 11 pôles D01–D11 : ils deviennent des sous-directions fonctionnelles sous 7 directions hiérarchiques. Aucun pôle n'est supprimé.
+**Statut : OWNER-RATIFIED le 2026-12-24.** Nomenclature approuvée avec trois fonctions rattachées (veille d'opportunités au Chief of Staff, recrutement et mobilisation des agents à SRV-09, médias et création à SRV-29), sans poste, service ni département supplémentaire. L'orientation V1 (7 directions, 29 services et 37 postes permanents théoriques) et l'architecture technique ont été ratifiées précédemment. Les intitulés détaillés historiques des 29 services n'ont pas pu être retrouvés exhaustivement. La présente nomenclature est donc une réconciliation, et non une restitution certaine de l'ancienne nomenclature. Le plan visuel comporte 11 pôles D01–D11 : ils deviennent des sous-directions fonctionnelles sous 7 directions hiérarchiques. Aucun pôle n'est supprimé.
 
 ## Structure et règle de comptage
 
@@ -8,7 +8,7 @@
 - Chief of Staff (1 poste logique permanent), 7 directeurs (7 postes), 29 responsables de services (29 postes) = 37 postes permanents logiques. Ce sont des identités, responsabilités, compétences, permissions et règles de continuité, pas 37 processus actifs ni 37 abonnements.
 - 11 sous-directions et 15 départements : leurs responsables cumulent temporairement une fonction déléguée avec un poste existant; pas de sièges supplémentaires par défaut. Un mandat de délégation doit être explicite, révocable et limité; pas d'autorité supplémentaire implicite.
 - 29 services métier hiérarchiques, 6 capacités techniques mutualisées S01–S06 hors comptage des 29. Les propriétaires de capacités sont des responsables existants.
-- 87 exemples de profils d'agents élastiques (3 par service). Les profils sont un catalogue de compétences, pas une limite d'effectif; un poste peut mobiliser zéro à N sessions selon mission, disponibilité et budget. Aucun paiement ou déploiement réel déduit de cette proposition.
+- 87 exemples de profils d'agents élastiques (3 par service). Les profils sont un catalogue de compétences, pas une limite d'effectif; un poste peut mobiliser zéro à N sessions selon mission, disponibilité et budget. Aucun paiement ou déploiement réel déduit de cet organigramme.
 - Ressources de direction, services et départements sont des nœuds d'organisation; workspace/project/room et mission restent le contexte d'application. Une Operative Room compose une équipe matricielle sans dupliquer les services ni la hiérarchie permanente.
 
 ```mermaid
@@ -36,7 +36,12 @@ flowchart TD
 
 ## Nomenclature détaillée
 
-Chaque service possède un responsable logique, et des exemples de profils opérationnels.
+Chaque service possède un responsable logique, et des exemples de profils opérationnels. Une fonction rattachée est assurée par le poste existant, sans siège supplémentaire.
+
+### COS — Chief of Staff
+Poste permanent. Rapporte à l'autorité humaine.
+
+- Fonction rattachée — Veille d'opportunités : repérer, trier et présenter les opportunités utiles à l'autorité humaine, qui décide des suites.
 
 ### DIR-ADM — Administration & Gouvernance
 Poste permanent : Directeur administratif / COO support. Rapporte au Chief of Staff.
@@ -72,7 +77,7 @@ Poste permanent : Directeur R&D. Rapporte au Chief of Staff.
 **DEP-05 — Formation et compétences**
 
 - **SRV-08 — Formation et parcours** — Responsable Academy. Agents types : Agent formateur ; Agent concepteur pédagogique ; Agent coach technique.
-- **SRV-09 — Référentiel compétences et évaluation** — Responsable compétences. Agents types : Agent évaluateur de compétences ; Agent mainteneur des playbooks ; Agent curator de skills.
+- **SRV-09 — Référentiel compétences et évaluation** — Responsable compétences. Agents types : Agent évaluateur de compétences ; Agent mainteneur des playbooks ; Agent curator de skills. Fonction rattachée — Recrutement et mobilisation des agents : définir le profil requis, évaluer les candidats et proposer une affectation par mission.
 
 ### DIR-PROD — Product & Engineering
 Poste permanent : Directeur produit et ingénierie. Rapporte au Chief of Staff.
@@ -153,7 +158,7 @@ Poste permanent : Directeur commercial. Rapporte au Chief of Staff.
 **DEP-15 — Ventes et acquisition**
 
 - **SRV-28 — Ventes, prospection et relation client** — Responsable commercial. Agents types : Agent sales development ; Agent account research ; Agent customer success.
-- **SRV-29 — Marketing, contenu et croissance** — Responsable croissance. Agents types : Agent growth marketer ; Agent content strategist ; Agent SEO analyst.
+- **SRV-29 — Marketing, contenu et croissance** — Responsable croissance. Agents types : Agent growth marketer ; Agent content strategist ; Agent SEO analyst. Fonction rattachée — Médias et création : production éditoriale, audiovisuelle et créative (publications, vidéos, jeux).
 
 ## Services/capacités mutualisés transverses
 
@@ -180,10 +185,10 @@ Ils sont consommés par l'ensemble des directions, mais ne constituent pas des d
 ## Exemple matriciel : projet logiciel
 
 Le Chief of Staff inscrit l'objectif approuvé; Operations coordonne la room; Product définit les critères; Engineering conçoit et code; Technology prépare la CI/environnement; Assurance vérifie indépendamment; Business et R&D fournissent les contributions nécessaires; Administration suit budget/documents. Chaque contribution est une mission visible avec responsable, agent(s), état, preuve et décision.
-Le plan visuel doit distinguer 7 directions hiérarchiques, 11 espaces fonctionnels et 6 capacités mutualisées, sans transformer une façade de bâtiment en état opérationnel réel. Le frontend peut afficher les 11 pôles, en sélectionnant la structure hiérarchique ou les capacités; le catalogue JSON est la source candidate, pas une source d'autorisation.
+Le plan visuel doit distinguer 7 directions hiérarchiques, 11 espaces fonctionnels et 6 capacités mutualisées, sans transformer une façade de bâtiment en état opérationnel réel. Le frontend peut afficher les 11 pôles, en sélectionnant la structure hiérarchique ou les capacités; le catalogue JSON est la source de référence de l'organisation, pas une source d'autorisation.
 
 ## Lot V1 minimal
 
-Le catalogue complet est la cible. Ne pas instancier 37 agents au lancement. Pilote : Chief of Staff, responsables pertinents Product/Engineering/Operations/Assurance/Technology; deux moteurs qualifiés, un projet, une mission avec revue séparée, signaux de présence honnêtes. Étendre selon les preuves et la capacité, pas par embauche simulée.
+Le catalogue complet est la cible. Ne pas instancier 37 agents au lancement. Activation progressive, première vague : Chief of Staff (COS), un chef de projet (SRV-20), un développeur (DEP-07) et un contrôleur qualité (SRV-26). Les responsables pertinents Product/Engineering/Operations/Assurance/Technology suivent selon le besoin. Pilote : deux moteurs qualifiés, un projet, une mission avec revue séparée, signaux de présence honnêtes. Étendre selon les preuves et la capacité, pas par embauche simulée.
 
-Référence machine-readable : `organization.v1.proposed.json`. Ratification préalablement requise avant adoption comme catalogue canonique. Références : #1, #3, #8, #11; architecture ratifiée dans #14.
+Référence machine-readable : `organization.v1.proposed.json`. Nom de fichier conservé pour la stabilité des références; son statut fait foi. Ratification, préalable à l'adoption comme catalogue canonique, obtenue le 2026-12-24. Références : #1, #3, #8, #11; architecture ratifiée dans #14.
